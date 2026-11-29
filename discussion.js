@@ -21,10 +21,12 @@ export function addDiscussion(container, article, { endpoint, siteKey }) {
       <form class="contact-form">
         <label>Name (optional)<input name="name" maxlength="80" placeholder="Anonym"></label>
         <label>Kommentar<textarea name="message" required maxlength="2000" rows="4"></textarea></label>
+        <p class="discussion-privacy">Dein Kommentar und der freiwillig angegebene Name werden sofort öffentlich angezeigt. Ohne Namen erscheint dein Kommentar unter „Anonym“. Bitte veröffentliche keine vertraulichen Informationen oder personenbezogenen Daten anderer. Cloudflare Turnstile prüft beim Absenden, ob die Anfrage automatisiert ist. Mehr dazu in der <a class="text-link" href="datenschutz.html#community">Datenschutzerklärung</a>.</p>
         <div data-challenge></div>
         <button type="submit" class="button" disabled>Kommentar senden</button>
       </form>
       <p role="status"></p>
+      <p><a class="text-link" href="datenschutz.html#kommentar-melden">Kommentar melden oder Löschung anfragen</a></p>
     </div>
   `;
   container.append(section);
@@ -36,6 +38,9 @@ export function addDiscussion(container, article, { endpoint, siteKey }) {
   const like = section.querySelector("[data-like]");
   const likeCount = section.querySelector("[data-like-count]");
   const form = section.querySelector("form");
+  const notice = form.querySelector(".discussion-privacy");
+  notice.id = "discussion-privacy-" + article;
+  form.querySelector("textarea").setAttribute("aria-describedby", notice.id);
   const submit = form.querySelector("button");
   const challenge = section.querySelector("[data-challenge]");
   const url = new URL("articles/" + encodeURIComponent(article), endpoint.replace(/\/?$/, "/"));
