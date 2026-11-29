@@ -45,7 +45,7 @@ export function addDiscussion(container, article, { endpoint, siteKey }) {
   const challenge = section.querySelector("[data-challenge]");
   const url = new URL("articles/" + encodeURIComponent(article), endpoint.replace(/\/?$/, "/"));
   const likeKey = "aktienben:liked:" + article;
-  let liked = readLocal(likeKey) === "yes";
+  let liked = false;
   let writing = false;
 
   function displayLikes(total) {
@@ -88,7 +88,15 @@ export function addDiscussion(container, article, { endpoint, siteKey }) {
   }
 
   like.addEventListener("click", () => {
-    if (liked) return;
+    if (liked || writing) return;
+    if (readLocal(likeKey) === "yes") {
+      liked = true;
+      like.setAttribute("aria-pressed", "true");
+      like.disabled = true;
+      status.textContent = "Du hast diesem Beitrag bereits ein Like gegeben.";
+      return;
+    }
+
     const key = "aktienben:browser";
     const browserId = readLocal(key) || crypto.randomUUID();
     if (!writeLocal(key, browserId)) {
