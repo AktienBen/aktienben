@@ -807,6 +807,38 @@ nav .instagram-link svg { display: block; }
   }
 }
 
+/* Vertiv – Höhe der Startseitenkachel am Banner ausrichten */
+.featured-card:has(img[src="images/vertiv_banner.png"]) .cover {
+  aspect-ratio: auto;
+}
+
+.featured-card:has(img[src="images/vertiv_banner.png"]) .cover img {
+  position: static;
+  display: block;
+  height: auto;
+}
+
+.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content {
+  padding: 20px clamp(18px, 2vw, 30px);
+  gap: 12px;
+}
+
+.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content h3 {
+  font-size: clamp(26px, 2.15vw, 30px);
+  margin: 0;
+}
+
+.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content p,
+.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content .button {
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .featured-card:has(img[src="images/vertiv_banner.png"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Breites Layout für Startseite und Analyseübersicht */
 @media (min-width: 1600px) {
   .header .container,
