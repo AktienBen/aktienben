@@ -468,6 +468,13 @@ h2 { font-size: 28px; margin: 8px 0; }
 .chart-value { text-align: right; font-weight: 700; }
 .chart-note { color: var(--muted); font-size: 12px; }
 
+.vertiv-notes {
+  font-size: 12px;
+  font-style: italic;
+}
+
+.vertiv-notes .text-link { font-size: inherit; }
+
 .empty { color: var(--muted); padding: 35px 0; }
 
 .footer {
