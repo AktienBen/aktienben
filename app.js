@@ -150,7 +150,7 @@ function analysisItem(article) {
 
       <div class="article-body">
         ${article.content.map(renderBlock).join("")}
-        ${article.id === "cloudflare" || article.id === "vertiv" ? "" : `<p class="chart-note">${article.id === "servicenow" ? "Disclaimer: Keine Anlageberatung. Alle Inhalte dienen ausschließlich Informationszwecken. Das ist meine Recherchearbeit. Investitionen erfolgen auf eigene Verantwortung und sind mit Risiken verbunden." : "Hinweis: Keine Anlageberatung. Alle Angaben sind eigenständig zu überprüfen."}</p>`}
+        ${["cloudflare", "vertiv", "ohb"].includes(article.id) ? "" : `<p class="chart-note">${article.id === "servicenow" ? "Disclaimer: Keine Anlageberatung. Alle Inhalte dienen ausschließlich Informationszwecken. Das ist meine Recherchearbeit. Investitionen erfolgen auf eigene Verantwortung und sind mit Risiken verbunden." : "Hinweis: Keine Anlageberatung. Alle Angaben sind eigenständig zu überprüfen."}</p>`}
         ${article.id === "servicenow" ? `<p class="chart-note">Der Autor ist mit 49 Stk. in ServiceNow investiert.</p>` : ""}
       </div>
     </details>

@@ -408,7 +408,7 @@ h2 { font-size: 28px; margin: 8px 0; }
   padding: 32px clamp(20px, 5vw, 65px) 55px;
 }
 
-.article-body h3 {
+.article-body h2, .article-body h3 {
   font-size: 22px;
   margin: 32px 0 13px;
 }
@@ -468,12 +468,12 @@ h2 { font-size: 28px; margin: 8px 0; }
 .chart-value { text-align: right; font-weight: 700; }
 .chart-note { color: var(--muted); font-size: 12px; }
 
-.vertiv-notes {
+.vertiv-notes, .ohb-notes {
   font-size: 12px;
   font-style: italic;
 }
 
-.vertiv-notes .text-link { font-size: inherit; }
+.vertiv-notes .text-link, .ohb-notes .text-link { font-size: inherit; }
 
 .empty { color: var(--muted); padding: 35px 0; }
 
@@ -599,7 +599,7 @@ h2 { font-size: 28px; margin: 8px 0; }
   margin-bottom: 24px;
 }
 
-.article-body h3 {
+.article-body h2, .article-body h3 {
   margin-top: 42px;
   margin-bottom: 18px;
   font-size: 24px;
@@ -808,33 +808,33 @@ nav .instagram-link svg { display: block; }
 }
 
 /* Vertiv – Höhe der Startseitenkachel am Banner ausrichten */
-.featured-card:has(img[src="images/vertiv_banner.png"]) .cover {
+.featured-card:has(img:is([src="images/vertiv_banner.png"], [src="images/ohb_banner.png"])) .cover {
   aspect-ratio: auto;
 }
 
-.featured-card:has(img[src="images/vertiv_banner.png"]) .cover img {
+.featured-card:has(img:is([src="images/vertiv_banner.png"], [src="images/ohb_banner.png"])) .cover img {
   position: static;
   display: block;
   height: auto;
 }
 
-.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content {
+.featured-card:has(img:is([src="images/vertiv_banner.png"], [src="images/ohb_banner.png"])) .featured-content {
   padding: 20px clamp(18px, 2vw, 30px);
   gap: 12px;
 }
 
-.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content h3 {
+.featured-card:has(img:is([src="images/vertiv_banner.png"], [src="images/ohb_banner.png"])) .featured-content h3 {
   font-size: clamp(26px, 2.15vw, 30px);
   margin: 0;
 }
 
-.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content p,
-.featured-card:has(img[src="images/vertiv_banner.png"]) .featured-content .button {
+.featured-card:has(img:is([src="images/vertiv_banner.png"], [src="images/ohb_banner.png"])) .featured-content p,
+.featured-card:has(img:is([src="images/vertiv_banner.png"], [src="images/ohb_banner.png"])) .featured-content .button {
   margin: 0;
 }
 
 @media (max-width: 1100px) {
-  .featured-card:has(img[src="images/vertiv_banner.png"]) {
+  .featured-card:has(img:is([src="images/vertiv_banner.png"], [src="images/ohb_banner.png"])) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
