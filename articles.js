@@ -21,6 +21,7 @@ const articles = [
     title: "VERTIV HOLDINGS – Alle kämpfen um die KI-Krone, Vertiv verdient am Wettrennen",
     excerpt: "Wie Vertiv an Stromversorgung, Kühlung und Services für KI-Rechenzentren verdient.",
     image: "images/vertiv_banner.png",
+    cardImage: "images/vertiv_banner_wide.png",
     content: [
       {
         type: "formatted",

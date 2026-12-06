@@ -36,9 +36,9 @@ function formatDate(date) {
   );
 }
 
-function cover(article) {
-  const image = article.image
-    ? `<img src="${escapeHTML(article.image)}"
+function cover(article, imageSrc = article.image) {
+  const image = imageSrc
+    ? `<img src="${escapeHTML(imageSrc)}"
              alt="${escapeHTML(article.company)}"
              loading="lazy">`
     : "";
@@ -46,7 +46,7 @@ function cover(article) {
   return `
     <div class="cover">
       ${image}
-      ${!article.image
+      ${!imageSrc
         ? `<span class="cover-label">${escapeHTML(article.ticker)}</span>`
         : ""}
     </div>
@@ -60,7 +60,7 @@ function articleHref(article) {
 function card(article) {
   return `
     <a class="card" href="${escapeHTML(articleHref(article))}">
-      ${cover(article)}
+      ${cover(article, article.cardImage)}
       <div class="card-content">
         <span class="meta">
           ${escapeHTML(article.ticker)} · ${formatDate(article.date)}

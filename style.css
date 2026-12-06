@@ -769,9 +769,8 @@ nav .instagram-link svg { display: block; }
   object-position: center;
 }
 
-.card-grid .cover img[src="images/vertiv_banner.png"] {
-  object-fit: cover;
-  object-position: center 25%;
+.card-grid .cover img[src="images/vertiv_banner_wide.png"] {
+  object-fit: contain;
 }
 .featured-card:has(.cover img[src="images/Cloudflare_banner.png"]) .cover {
   aspect-ratio: 5 / 2;
