@@ -762,9 +762,10 @@ nav .instagram-link svg { display: block; }
   }
 }
 
-/* Nur Axon und Cloudflare: Originalproportionen innerhalb der bestehenden Kacheln */
+/* Originalproportionen für Axon, Cloudflare und Vertiv */
 .card-grid .cover img[src="images/Axon_Banner.png"],
-.card-grid .cover img[src="images/Cloudflare_banner.png"] {
+.card-grid .cover img[src="images/Cloudflare_banner.png"],
+.card-grid .cover img[src="images/vertiv_banner.png"] {
   object-fit: contain;
   object-position: center;
 }
