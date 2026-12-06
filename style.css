@@ -642,6 +642,12 @@ h2 { font-size: 28px; margin: 8px 0; }
   transform: none;
   filter: none;
 }
+
+/* Bildausschnitt für die 16:9-Banner in der Analyseübersicht. */
+.analysis-list summary .cover img:is([src="images/ohb_banner.png"], [src="images/vertiv_banner.png"]) {
+  transform: scale(1.18);
+  transform-origin: center 25%;
+}
 @media (max-width: 800px) {
   .analysis-item summary {
     grid-template-columns: 130px minmax(0, 1fr) 25px;
