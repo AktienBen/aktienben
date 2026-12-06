@@ -762,12 +762,16 @@ nav .instagram-link svg { display: block; }
   }
 }
 
-/* Originalproportionen für Axon, Cloudflare und Vertiv */
+/* Originalproportionen für Axon und Cloudflare */
 .card-grid .cover img[src="images/Axon_Banner.png"],
-.card-grid .cover img[src="images/Cloudflare_banner.png"],
-.card-grid .cover img[src="images/vertiv_banner.png"] {
+.card-grid .cover img[src="images/Cloudflare_banner.png"] {
   object-fit: contain;
   object-position: center;
+}
+
+.card-grid .cover img[src="images/vertiv_banner.png"] {
+  object-fit: cover;
+  object-position: center 25%;
 }
 .featured-card:has(.cover img[src="images/Cloudflare_banner.png"]) .cover {
   aspect-ratio: 5 / 2;
